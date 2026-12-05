@@ -10,6 +10,7 @@ def parse(lines):
             raise ValueError(f"unexpected char in barcode: {barcode!r}")
     return barcodes
 
+
 def compare(a, b):
     result = []
     for i in range(len(a)):
@@ -26,7 +27,7 @@ def patterns(line):
     for k in range(1, len(line)):
         offset = 0
         found = True
-        a, b = line[offset:offset+k],  line[offset+k:offset+2*k]
+        a, b = line[offset:offset+k], line[offset+k:offset+2*k]
         while offset < len(line):
             if len(a) != len(b):
                 a = a[:len(b)]
@@ -43,18 +44,15 @@ def patterns(line):
             return k
     return len(line)
 
+
 def part1(data):
-    # TODO
-    print(data)
     result = 0
     for d in data:
         result += patterns(d)
-    # patterns(data[2])
     return result
 
 
 def part2(data):
-    # TODO
     data = "".join(data)
     return patterns(data)
 
