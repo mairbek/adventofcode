@@ -29,3 +29,26 @@
   ```
 
   The depth is the loop counter, so states don't carry it, and `nxt - seen` drops revisits in one go.
+
+## Day 6
+
+Struggled:
+
+- Couldn't come up with the optimal solution.
+- Struggled with building the diamond and with orientation.
+- Didn't think of using corners.
+
+Practice:
+
+- **BFS distances**: record the distance on first visit only.
+- **Rebuild a structure from its connections**: start from distinguishable pieces (corners = degree 2), propagate forced moves, then try all 8 orientations.
+- **Manhattan distance is ambiguous**: diamonds overlap, so 3 anchors don't always pin a point.
+- **Generate, then filter**: candidates from one constraint, check the rest.
+- **Check the idea by hand on the small example before coding.**
+
+Puzzles to go through:
+
+- [ ] 2026 day 6: re-solve from scratch with the corner + walk + 8 orientations method
+- [ ] 2020 day 20 (Jurassic Jigsaw): assemble a grid from pieces, fix orientation
+- [ ] 2021 day 19 (Beacon Scanner): find orientation + offset that align point sets
+- [ ] 2022 day 22 (Monkey Map) part 2: recover a cube from how its faces connect
