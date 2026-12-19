@@ -77,3 +77,26 @@ Puzzles to go through:
   ```
 
   Use `Real`, not `Int`, when values can be fractional (midpoints).
+
+## Day 8
+
+- **Don't build a huge string; trace a position back.** Each letter past the seed is a copy of an earlier one, so walk each password position back to the seed: find the step it was added in, then the position it was copied from.
+- **Find the largest whole number under an increasing formula by rounding, not by searching.** To get the largest `root` with `root * (root - 1) / 2 <= t`, solve the quadratic exactly and round down:
+
+  ```python
+  root = (1 + math.isqrt(8 * t + 1)) // 2
+  ```
+
+  Counting down to the nearest triangular number took ~6s at 10^14; this is instant.
+- **Check the formula against brute force on small inputs**, especially exact boundaries (the last letter of a step).
+
+Puzzles to go through:
+
+- [ ] 2016 day 9 (Explosives in Cyberspace) part 2: compute the length without building the string
+- [ ] 2016 day 16 (Dragon Checksum): string that grows by reversed copies, like this one
+- [ ] 2017 day 17 (Spinlock) part 2: track one position instead of the whole buffer
+- [ ] 2019 day 22 (Slam Shuffle) part 2: trace one card's position back through a huge number of shuffles (hard)
+- [ ] 2015 day 25 (Let It Snow): find an index in a diagonal ordering with triangular numbers
+- [ ] 2017 day 3 (Spiral Memory) part 1: find a ring from a square root instead of walking the spiral
+- [ ] 2021 day 17 (Trick Shot): triangular numbers bound the search
+- [ ] 2023 day 6 (Wait For It): quadratic formula with rounding at exact boundaries
